@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Gästeinformationen erfassen</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --background: #f4f7fb;
+        --card: #ffffff;
+        --primary: #2454a6;
+        --primary-dark: #193d7a;
+        --text: #172033;
+        --muted: #5e6b82;
+        --border: #d8e0ec;
+        --focus: #ffbf47;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: linear-gradient(135deg, #e8effa 0%, var(--background) 42%, #ffffff 100%);
+        color: var(--text);
+      }
+
+      main {
+        width: min(960px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 48px 0;
+      }
+
+      .page-header {
+        margin-bottom: 28px;
+        text-align: center;
+      }
+
+      .page-header h1 {
+        margin: 0 0 12px;
+        font-size: clamp(2rem, 4vw, 3rem);
+        line-height: 1.1;
+      }
+
+      .page-header p {
+        margin: 0 auto;
+        max-width: 680px;
+        color: var(--muted);
+        font-size: 1.08rem;
+      }
+
+      form {
+        display: grid;
+        gap: 28px;
+        padding: 32px;
+        border: 1px solid var(--border);
+        border-radius: 24px;
+        background: var(--card);
+        box-shadow: 0 24px 70px rgb(23 32 51 / 12%);
+      }
+
+      fieldset {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px 20px;
+        margin: 0;
+        padding: 0;
+        border: 0;
+      }
+
+      legend {
+        grid-column: 1 / -1;
+        margin-bottom: 2px;
+        font-weight: 700;
+        font-size: 1.25rem;
+      }
+
+      .form-field {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .full-width {
+        grid-column: 1 / -1;
+      }
+
+      label {
+        font-weight: 650;
+      }
+
+      .optional {
+        color: var(--muted);
+        font-weight: 500;
+      }
+
+      input,
+      textarea {
+        width: 100%;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 13px 14px;
+        font: inherit;
+        color: var(--text);
+        background: #fff;
+        transition: border-color 160ms ease, box-shadow 160ms ease;
+      }
+
+      textarea {
+        min-height: 130px;
+        resize: vertical;
+      }
+
+      input:focus,
+      textarea:focus {
+        outline: 3px solid var(--focus);
+        outline-offset: 2px;
+        border-color: var(--primary);
+      }
+
+      .form-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 12px;
+        border-top: 1px solid var(--border);
+        padding-top: 24px;
+      }
+
+      button {
+        border: 0;
+        border-radius: 999px;
+        padding: 13px 24px;
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      button[type="reset"] {
+        color: var(--primary);
+        background: #eaf0fb;
+      }
+
+      button[type="submit"] {
+        color: #fff;
+        background: var(--primary);
+      }
+
+      button:hover,
+      button:focus-visible {
+        filter: brightness(0.95);
+      }
+
+      button[type="submit"]:hover,
+      button[type="submit"]:focus-visible {
+        background: var(--primary-dark);
+      }
+
+      @media (max-width: 720px) {
+        main {
+          width: min(100% - 20px, 960px);
+          padding: 28px 0;
+        }
+
+        form {
+          padding: 22px;
+          border-radius: 18px;
+        }
+
+        fieldset {
+          grid-template-columns: 1fr;
+        }
+
+        .full-width {
+          grid-column: auto;
+        }
+
+        .form-actions {
+          flex-direction: column-reverse;
+        }
+
+        button {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header class="page-header">
+        <h1>Gästeinformationen erfassen</h1>
+        <p>Bitte füllen Sie die Unterkunfts- und Gästedaten vollständig aus. Felder mit dem Hinweis „optional“ können leer bleiben.</p>
+      </header>
+
+      <form action="#" method="post">
+        <fieldset>
+          <legend>Unterkunft</legend>
+
+          <div class="form-field full-width">
+            <label for="accommodation-name">Name der Unterkunft</label>
+            <input id="accommodation-name" name="accommodationName" type="text" autocomplete="organization" required />
+          </div>
+
+          <div class="form-field">
+            <label for="postal-city">PLZ und Ort der Unterkunft</label>
+            <input id="postal-city" name="postalCity" type="text" autocomplete="postal-code address-level2" required />
+          </div>
+
+          <div class="form-field">
+            <label for="street">Straße der Unterkunft</label>
+            <input id="street" name="street" type="text" autocomplete="street-address" required />
+          </div>
+
+          <div class="form-field full-width">
+            <label for="object-code">Objektcode <span class="optional">(optional)</span></label>
+            <input id="object-code" name="objectCode" type="text" />
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Gast</legend>
+
+          <div class="form-field">
+            <label for="first-name">Vorname des Gastes</label>
+            <input id="first-name" name="firstName" type="text" autocomplete="given-name" required />
+          </div>
+
+          <div class="form-field">
+            <label for="last-name">Nachname des Gastes</label>
+            <input id="last-name" name="lastName" type="text" autocomplete="family-name" required />
+          </div>
+
+          <div class="form-field">
+            <label for="birthday">Geburtstag des Gastes</label>
+            <input id="birthday" name="birthday" type="date" required />
+          </div>
+
+          <div class="form-field">
+            <label for="arrival-date">Anreisedatum</label>
+            <input id="arrival-date" name="arrivalDate" type="date" required />
+          </div>
+
+          <div class="form-field">
+            <label for="departure-date">Abreisedatum</label>
+            <input id="departure-date" name="departureDate" type="date" required />
+          </div>
+
+          <div class="form-field full-width">
+            <label for="comment">Kommentar <span class="optional">(optional)</span></label>
+            <textarea id="comment" name="comment" placeholder="Zusätzliche Hinweise oder Wünsche"></textarea>
+          </div>
+        </fieldset>
+
+        <div class="form-actions">
+          <button type="reset">Zurücksetzen</button>
+          <button type="submit">Absenden</button>
+        </div>
+      </form>
+    </main>
+  </body>
+</html>
